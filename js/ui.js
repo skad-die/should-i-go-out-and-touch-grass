@@ -110,6 +110,35 @@ function renderActivity(id, result, hour, { units, loading }) {
     <ul class="reasons">${items}</ul>`;
 }
 
+// ---------- Hourly strip ----------
+
+function hourCell(hour, index, hours, now, units) {
+  const base = index === 0 ? now : hour; // the first cell is "now": use live conditions
+  const run = rateRunning(base);
+  const hike = rateHiking(base, hours.slice(index + 1));
+  const label = index === 0 ? 'Now' : hour.time.slice(11, 16);
+  return `
+    <li class="hour${index === 0 ? ' hour--now' : ''}">
+      <span class="hour-time">${label}</span>
+      <span class="hour-feels"><span class="sr-only">Feels like </span>${formatTemp(base.apparent_temperature, units)}</span>
+      <span class="chip level-${run.level}">Run: ${LEVEL_WORD[run.level]}</span>
+      <span class="chip level-${hike.level}">Hike: ${LEVEL_WORD[hike.level]}</span>
+    </li>`;
+}
+
+function renderHours({ forecast, units, loading }) {
+  const body = $('today-body');
+  $('today').setAttribute('aria-busy', String(loading));
+  if (!forecast) {
+    body.innerHTML = loading ? '<p class="loading">Loading the hours…</p>' : '';
+    return;
+  }
+  const { hours, now } = forecast;
+  body.innerHTML = `<ul class="hours" aria-label="Ratings by hour for the rest of today">
+    ${hours.map((h, i) => hourCell(h, i, hours, now, units)).join('')}
+  </ul>`;
+}
+
 // ---------- Page ----------
 
 export function render(state) {
@@ -118,6 +147,7 @@ export function render(state) {
   $('intro').hidden = Boolean(place);
   $('now').hidden = !place;
   $('activities').hidden = !place;
+  $('today').hidden = !place;
   if (!place) return;
 
   $('now-place').textContent = place.name;
@@ -127,4 +157,5 @@ export function render(state) {
   const now = forecast?.now;
   renderActivity('running', now && rateRunning(now), now, state);
   renderActivity('hiking', now && rateHiking(now, forecast.hours.slice(1)), now, state);
+  renderHours(state);
 }
