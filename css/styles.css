@@ -412,6 +412,84 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
+.loading {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--alert-bg);
+  border: 3px solid var(--line);
+}
+
+.alert p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.feels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.feels-num {
+  font-size: clamp(2.5rem, 1.5rem + 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.feels-label {
+  font-weight: 700;
+}
+
+.conds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.conds div {
+  min-width: 0;
+  padding-top: 0.5rem;
+  border-top: 3px solid var(--line);
+}
+
+.conds dt {
+  font-size: 0.875em;
+  color: var(--muted);
+}
+
+.conds dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.updated {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.updated p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.updated p:empty {
+  display: none;
+}
+
 .levels {
   display: grid;
   gap: 0.5rem;

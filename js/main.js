@@ -1,6 +1,7 @@
 // Startup: reads storage, wires events, calls the rest.
 import { initNav } from './nav.js';
 import { initSearch } from './search.js';
+import { fetchForecast } from './api.js';
 import {
   canGeolocate, getPosition, placeFromCoords, loadLastLocation, saveLastLocation,
 } from './location.js';
@@ -8,17 +9,44 @@ import * as ui from './ui.js';
 
 const state = {
   place: null,
+  forecast: null, // only ever data for state.place
+  units: 'metric',
+  loading: false,
+  stale: false, // last request failed; forecast (if any) is out of date
 };
+
+let requestId = 0;
 
 function render() {
   ui.render(state);
 }
 
+async function loadWeather() {
+  const id = ++requestId;
+  const { lat, lon } = state.place;
+  state.loading = true;
+  render();
+  try {
+    const forecast = await fetchForecast(lat, lon);
+    if (id !== requestId) return; // a newer request (or place) took over
+    state.forecast = forecast;
+    state.stale = false;
+  } catch (err) {
+    if (id !== requestId) return;
+    console.error(err);
+    state.stale = true; // keep whatever is on screen, marked out of date
+  }
+  state.loading = false;
+  render();
+}
+
 function setPlace(place) {
   state.place = place;
+  state.forecast = null;
+  state.stale = false;
   saveLastLocation(place);
   ui.locateMessage('');
-  render();
+  loadWeather();
 }
 
 function initLocate(search) {
@@ -58,5 +86,14 @@ initNav();
 const search = initSearch({ onSelect: setPlace });
 initLocate(search);
 
-state.place = loadLastLocation();
-render();
+document.addEventListener('click', (event) => {
+  if (event.target.closest('[data-action="refresh"]') && state.place && !state.loading) loadWeather();
+});
+
+const saved = loadLastLocation();
+if (saved) {
+  state.place = saved;
+  loadWeather();
+} else {
+  render();
+}

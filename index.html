@@ -57,7 +57,15 @@
     <section id="now" class="panel" aria-labelledby="now-place" hidden>
       <h2 id="now-place" class="place"></h2>
       <p id="now-detail" class="place-detail"></p>
+      <div id="now-error" class="alert" role="alert" hidden>
+        <p>Couldn't load the weather.</p>
+        <button type="button" class="btn" data-action="refresh">Retry</button>
+      </div>
       <div id="now-body"></div>
+      <div class="updated">
+        <p id="now-updated" role="status"></p>
+        <button type="button" class="btn" id="refresh" data-action="refresh">Refresh</button>
+      </div>
     </section>
 
     <div class="activities" id="activities" hidden>
