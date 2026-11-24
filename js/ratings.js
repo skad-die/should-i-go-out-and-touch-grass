@@ -29,6 +29,23 @@ export const RUNNING = {
   uvFairFrom: 8, // daytime only
 };
 
+// Stricter on storms, wind and sun: out longer and farther from shelter.
+export const HIKING = {
+  feelsGoodMin: 5,
+  feelsGoodMax: 29,
+  feelsPoorFrom: 35,
+  feelsPoorBelow: -5,
+  rainFairFrom: 0.2,
+  rainPoorAbove: 2,
+  chanceFairFrom: 30,
+  chancePoorFrom: 60,
+  gustFairFrom: 30,
+  gustPoorFrom: 50,
+  uvFairFrom: 6,
+  uvPoorFrom: 11,
+  stormPoorWithinHours: 3, // storm now or within this many hours is poor; later today is fair
+};
+
 // ---------- Helpers ----------
 
 const RANK = { good: 0, fair: 1, poor: 2 };
@@ -96,6 +113,24 @@ export function rateRunning(hour) {
 
   const uv = num(hour.uv_index);
   if (uv !== null && uv >= T.uvFairFrom && hour.is_day !== 0) factors.push(reason('uv', 'fair', uv));
+
+  return summarize(factors);
+}
+
+// nextHours: the hours after `hour` for the rest of today, in order.
+export function rateHiking(hour, nextHours = []) {
+  const T = HIKING;
+  const factors = sharedFactors(hour, T);
+
+  const ahead = isStorm(hour.weather_code) ? 0 : nextHours.findIndex((h) => isStorm(h.weather_code)) + 1;
+  if (isStorm(hour.weather_code) || ahead > 0) {
+    factors.push(reason('storm', ahead <= T.stormPoorWithinHours ? 'poor' : 'fair', ahead));
+  }
+
+  const uv = num(hour.uv_index);
+  if (uv !== null) {
+    factors.push(reason('uv', uv >= T.uvPoorFrom ? 'poor' : uv >= T.uvFairFrom ? 'fair' : 'good', uv));
+  }
 
   return summarize(factors);
 }

@@ -1,6 +1,6 @@
 // All DOM rendering and state screens.
 import { formatTemp, formatSpeed, formatRain, formatPercent, formatUv } from './units.js';
-import { rateRunning } from './ratings.js';
+import { rateRunning, rateHiking } from './ratings.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -126,4 +126,5 @@ export function render(state) {
 
   const now = forecast?.now;
   renderActivity('running', now && rateRunning(now), now, state);
+  renderActivity('hiking', now && rateHiking(now, forecast.hours.slice(1)), now, state);
 }

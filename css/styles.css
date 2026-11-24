@@ -525,6 +525,13 @@ main:focus {
   margin-top: 0.25rem;
 }
 
+.safety {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 6px solid var(--line);
+  background: var(--bg);
+}
+
 .levels {
   display: grid;
   gap: 0.5rem;
