@@ -5,12 +5,13 @@ import { fetchForecast } from './api.js';
 import {
   canGeolocate, getPosition, placeFromCoords, loadLastLocation, saveLastLocation,
 } from './location.js';
+import { loadUnits, saveUnits } from './units.js';
 import * as ui from './ui.js';
 
 const state = {
   place: null,
   forecast: null, // only ever data for state.place
-  units: 'metric',
+  units: loadUnits(),
   loading: false,
   stale: false, // last request failed; forecast (if any) is out of date
 };
@@ -88,6 +89,15 @@ initLocate(search);
 
 document.addEventListener('click', (event) => {
   if (event.target.closest('[data-action="refresh"]') && state.place && !state.loading) loadWeather();
+});
+
+// Switching units re-renders from the data already loaded; no new fetch.
+document.querySelectorAll('[data-units]').forEach((button) => {
+  button.addEventListener('click', () => {
+    state.units = button.dataset.units;
+    saveUnits(state.units);
+    render();
+  });
 });
 
 const saved = loadLastLocation();

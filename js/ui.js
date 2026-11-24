@@ -143,6 +143,9 @@ function renderHours({ forecast, units, loading }) {
 
 export function render(state) {
   const { place, forecast } = state;
+  document.querySelectorAll('[data-units]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.units === state.units));
+  });
   document.body.classList.toggle('is-empty', !place);
   $('intro').hidden = Boolean(place);
   $('now').hidden = !place;
