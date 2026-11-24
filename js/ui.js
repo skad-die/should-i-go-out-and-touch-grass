@@ -13,6 +13,11 @@ export function placeDetail(place) {
   return `${place.lat.toFixed(2)}°, ${place.lon.toFixed(2)}°`;
 }
 
+export function locateMessage(text, { retry = false } = {}) {
+  $('locate-status').textContent = text;
+  $('locate-retry').hidden = !retry;
+}
+
 export function render(state) {
   const { place } = state;
   document.body.classList.toggle('is-empty', !place);

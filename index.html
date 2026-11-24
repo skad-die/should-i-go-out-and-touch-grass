@@ -36,9 +36,14 @@
             <ul id="search-results" class="results" role="listbox" aria-label="Matching places" hidden></ul>
           </div>
         </form>
+        <button type="button" class="btn locate-btn" id="locate">Use my location</button>
       </div>
       <div class="messages">
         <p id="search-status" class="message" role="status"></p>
+        <div class="locate-feedback">
+          <p id="locate-status" class="message" role="status"></p>
+          <button type="button" class="btn" id="locate-retry" hidden>Try again</button>
+        </div>
       </div>
     </div>
   </header>

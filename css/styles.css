@@ -355,6 +355,25 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
+.locate-btn {
+  justify-self: start;
+}
+
+.locate-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.locate-feedback .message {
+  margin: 0;
+}
+
+.locate-feedback:has(.message:not(:empty)) {
+  margin-bottom: 0.75rem;
+}
+
 /* Empty state: make the way in big and obvious. */
 .is-empty .controls {
   padding-block: 1rem 1.25rem;
@@ -365,7 +384,8 @@ main:focus {
 }
 
 .is-empty .search-input,
-.is-empty .search-field .btn {
+.is-empty .search-field .btn,
+.is-empty .locate-btn {
   min-height: 3.75rem;
   font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
 }
@@ -458,6 +478,12 @@ main:focus {
 
   .activities {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.75rem 1rem;
   }
 
   .wrap {

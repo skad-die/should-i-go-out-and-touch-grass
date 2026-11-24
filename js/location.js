@@ -1,7 +1,30 @@
-// Last-location storage. Storage failures are ignored: the app still works,
-// it just won't remember the place next time.
+// Geolocation wrapper and last-location storage. Storage failures are ignored:
+// the app still works, it just won't remember the place next time.
 
 const STORAGE_KEY = 'tg.lastLocation';
+
+// Geolocation needs the API and a secure context (HTTPS or localhost).
+export function canGeolocate() {
+  return 'geolocation' in navigator && window.isSecureContext !== false;
+}
+
+// Only call this from a user click. Rejects with the GeolocationPositionError
+// (code 1 denied, 2 unavailable, 3 timeout).
+export function getPosition() {
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+      reject,
+      { timeout: 10000, maximumAge: 600000 },
+    );
+  });
+}
+
+// Geocoding is search-only, so a device position gets a generic name.
+// The detail line falls back to the coordinates when admin1/country are empty.
+export function placeFromCoords(lat, lon) {
+  return { name: 'Your location', admin1: '', country: '', lat, lon };
+}
 
 export function loadLastLocation() {
   try {
