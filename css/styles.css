@@ -490,6 +490,41 @@ main:focus {
   display: none;
 }
 
+.activity {
+  container-type: inline-size;
+}
+
+.rating {
+  margin-bottom: 0.5rem;
+}
+
+.rating-word {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.05em 0.15em;
+  font-size: clamp(3rem, 2rem + 8vw, 7rem);
+  /* Never wider than the panel, e.g. two panels side by side at 640px. */
+  font-size: min(clamp(3rem, 2rem + 8vw, 7rem), 28cqi);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.reasons {
+  padding-left: 1.25em;
+}
+
+.reasons li + li {
+  margin-top: 0.25rem;
+}
+
 .levels {
   display: grid;
   gap: 0.5rem;

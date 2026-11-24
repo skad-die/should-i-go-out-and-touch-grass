@@ -1,5 +1,6 @@
 // All DOM rendering and state screens.
 import { formatTemp, formatSpeed, formatRain, formatPercent, formatUv } from './units.js';
+import { rateRunning } from './ratings.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -59,14 +60,70 @@ function renderNow({ forecast, units, loading, stale }) {
   $('refresh').hidden = false;
 }
 
+// ---------- Ratings ----------
+
+const LEVEL_WORD = { good: 'Good', fair: 'Fair', poor: 'Poor' };
+const HEADLINES = {
+  good: 'Go touch grass.',
+  fair: 'Grass is touchable. With caveats.',
+  poor: 'Stay in. The grass will wait.',
+};
+
+export function formatReason({ factor, value }, units) {
+  switch (factor) {
+    case 'storm':
+      if (value === 0) return 'Thunderstorm right now';
+      return `Thunderstorm expected in ${value} ${value === 1 ? 'hour' : 'hours'}`;
+    case 'feels': return `Feels like ${formatTemp(value, units)}`;
+    case 'rain': return `Rain ${formatRain(value, units)}`;
+    case 'chance': return `${formatPercent(value)} chance of rain`;
+    case 'gust': return `Gusts up to ${formatSpeed(value, units)}`;
+    case 'uv': return `UV index ${formatUv(value)}`;
+    default: return '';
+  }
+}
+
+// One-line summary for when every factor is good.
+function goodSummary(hour, units) {
+  const rain = hour.precipitation ?? 0;
+  const gust = hour.wind_gusts_10m ?? 0;
+  const wet = rain < 0.1 ? 'dry' : `light rain (${formatRain(rain, units)})`;
+  const wind = gust < 20 ? 'light wind' : 'a bit breezy';
+  return `Feels like ${formatTemp(hour.apparent_temperature, units)}, ${wet}, ${wind}.`;
+}
+
+function renderActivity(id, result, hour, { units, loading }) {
+  const body = $(`${id}-body`);
+  $(id).setAttribute('aria-busy', String(loading));
+  if (!result) {
+    body.innerHTML = loading
+      ? '<p class="loading">Loading the rating…</p>'
+      : '<p>No rating yet. The weather didn\'t load.</p>';
+    return;
+  }
+  const items = result.reasons.length
+    ? result.reasons.map((r) => `<li>${esc(formatReason(r, units))}</li>`).join('')
+    : `<li>${esc(goodSummary(hour, units))}</li>`;
+  body.innerHTML = `
+    <p class="rating"><span class="rating-word level-${result.level}">${LEVEL_WORD[result.level]}</span></p>
+    <p class="headline">${HEADLINES[result.level]}</p>
+    <ul class="reasons">${items}</ul>`;
+}
+
+// ---------- Page ----------
+
 export function render(state) {
-  const { place } = state;
+  const { place, forecast } = state;
   document.body.classList.toggle('is-empty', !place);
   $('intro').hidden = Boolean(place);
   $('now').hidden = !place;
+  $('activities').hidden = !place;
   if (!place) return;
 
   $('now-place').textContent = place.name;
   $('now-detail').textContent = placeDetail(place);
   renderNow(state);
+
+  const now = forecast?.now;
+  renderActivity('running', now && rateRunning(now), now, state);
 }
