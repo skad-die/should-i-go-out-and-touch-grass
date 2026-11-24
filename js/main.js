@@ -60,8 +60,13 @@ function initLocate(search) {
     return;
   }
 
+  let busy = false;
+
+  // aria-disabled (not disabled) so a keyboard user's focus stays on the button.
   async function locate() {
-    button.disabled = true;
+    if (busy) return;
+    busy = true;
+    button.setAttribute('aria-disabled', 'true');
     ui.locateMessage('Finding your location…');
     try {
       const { lat, lon } = await getPosition();
@@ -75,7 +80,8 @@ function initLocate(search) {
         retry.focus();
       }
     } finally {
-      button.disabled = false;
+      busy = false;
+      button.removeAttribute('aria-disabled');
     }
   }
 

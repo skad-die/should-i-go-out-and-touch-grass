@@ -29,8 +29,11 @@ export function locateMessage(text, { retry = false } = {}) {
 
 function renderNow({ forecast, units, loading, stale }) {
   const body = $('now-body');
-  $('now-error').hidden = !stale;
-  $('refresh').disabled = loading;
+  const error = $('now-error');
+  const focusInError = error.contains(document.activeElement);
+  error.hidden = !stale;
+  // aria-disabled keeps keyboard focus on the button; main.js ignores clicks while loading.
+  $('refresh').setAttribute('aria-disabled', String(loading));
   $('now').setAttribute('aria-busy', String(loading));
 
   if (!forecast) {
@@ -58,6 +61,8 @@ function renderNow({ forecast, units, loading, stale }) {
   else if (stale) stamp += ' (out of date)';
   $('now-updated').textContent = stamp;
   $('refresh').hidden = false;
+  // Retry worked and its banner is gone: don't drop keyboard focus on <body>.
+  if (focusInError && !stale) $('refresh').focus();
 }
 
 // ---------- Ratings ----------
