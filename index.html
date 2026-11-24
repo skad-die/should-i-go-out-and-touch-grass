@@ -8,13 +8,69 @@
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<body class="is-empty">
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <p class="brand">Should I go out and touch grass?</p>
+    <div class="wrap">
+      <div class="bar">
+        <h1 class="brand"><a href="#main">Should I go out and touch grass?</a></h1>
+        <button type="button" class="btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Sections">
+          <ul>
+            <li><a href="#now">Now</a></li>
+            <li><a href="#running">Running</a></li>
+            <li><a href="#hiking">Hiking</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="controls" id="controls"></div>
+      <div class="messages"></div>
+    </div>
   </header>
-  <main id="main"></main>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="intro" class="panel intro" aria-labelledby="intro-h">
+      <h2 id="intro-h">Is it a good time to run or hike?</h2>
+      <p>Find a place to see whether it's worth heading out right now, and when today looks better if it isn't.</p>
+    </section>
+
+    <section id="now" class="panel" aria-labelledby="now-place" hidden>
+      <h2 id="now-place" class="place"></h2>
+      <p id="now-detail" class="place-detail"></p>
+      <div id="now-body"></div>
+    </section>
+
+    <div class="activities" id="activities" hidden>
+      <section id="running" class="panel activity" aria-labelledby="running-h">
+        <h2 id="running-h">Running</h2>
+        <div id="running-body" class="activity-body"></div>
+      </section>
+      <section id="hiking" class="panel activity" aria-labelledby="hiking-h">
+        <h2 id="hiking-h">Hiking</h2>
+        <div id="hiking-body" class="activity-body"></div>
+      </section>
+    </div>
+
+    <section id="about" class="panel" aria-labelledby="about-h">
+      <h2 id="about-h">About the ratings</h2>
+      <dl class="levels">
+        <div><dt><span class="tag level-good">Good</span></dt><dd>Nothing in the forecast should get in your way.</dd></div>
+        <div><dt><span class="tag level-fair">Fair</span></dt><dd>Doable, but something is off: heat, cold, rain, wind or strong sun.</dd></div>
+        <div><dt><span class="tag level-poor">Poor</span></dt><dd>Better to wait for a later hour, or stay in.</dd></div>
+      </dl>
+      <p>Each rating checks the feels-like temperature, thunderstorms, how much rain is falling, the chance of rain, wind gusts and the UV index. Each of those gets Good, Fair or Poor, and the overall rating is the worst of them. The reasons listed are the factors that pulled it down.</p>
+      <p>Hiking is stricter on storms, wind and sun, because you're out longer and farther from shelter. A thunderstorm now or in the next three hours makes hiking Poor; one later in the day makes it Fair.</p>
+      <p>All times are local to the place you picked, not to your device.</p>
+      <p>Forecasts come from <a href="https://open-meteo.com/">Open-Meteo.com</a>, free weather data under CC BY 4.0.</p>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+    <div class="wrap">
+      <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+    </div>
   </footer>
 </body>
 </html>
