@@ -939,32 +939,37 @@ body:has(.freism[open]) {
   color: var(--muted);
 }
 
-.freism__members {
+/* Stacked on narrow cards, photo beside the name once there's room. */
+.freism__creator {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
-  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: 0.75rem 1rem;
   width: 100%;
-  padding: 0;
-  list-style: none;
 }
 
-.freism__member {
-  min-width: 0;
-}
-
-.freism__member img {
-  width: 100%;
-  max-width: 12rem;
+.freism__photo {
+  width: min(100%, 10rem);
   aspect-ratio: 1;
   object-fit: cover;
-  margin-bottom: 0.5rem;
   border: var(--border) solid var(--line-soft);
 }
 
+/* Its own container so the name can size itself to the space it actually has. */
+.freism__info {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+/* One line always: the size shrinks with the space instead of wrapping. */
 .freism__name {
   margin: 0;
+  font-size: min(1.5rem, 8cqi);
   font-weight: 800;
-  overflow-wrap: anywhere;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .freism__role {
@@ -974,9 +979,24 @@ body:has(.freism[open]) {
 }
 
 .freism__go {
+  justify-self: stretch;
   min-height: 3.25rem;
   padding-inline: 1.5rem;
   font-size: 1.125em;
+}
+
+@container (min-width: 28rem) {
+  .freism__photo {
+    width: 100%;
+  }
+
+  .freism__creator {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+
+  .freism__go {
+    justify-self: start;
+  }
 }
 
 /* ---------- Tablet ---------- */
