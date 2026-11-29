@@ -525,9 +525,21 @@ main:focus {
   border-top: var(--border) solid var(--line-soft);
 }
 
+/* Every label is as tall as an icon, so values line up even where there's no icon (Temperature). */
 .conds dt {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.5rem;
   font-size: 0.875em;
   color: var(--muted);
+}
+
+.cond-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+  user-select: none;
 }
 
 .conds dd {
