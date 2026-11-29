@@ -753,3 +753,114 @@ main:focus {
     margin-inline: auto;
   }
 }
+
+/* ---------- Wide: everything that matters fits one screen (e.g. 1920x1080) ---------- */
+@media (min-width: 1440px) {
+  .wrap {
+    max-width: 112rem;
+  }
+
+  /* Page: Now and the ratings on the left, the hours beside them. */
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #intro,
+  #about {
+    grid-column: 1 / -1;
+  }
+
+  #now {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #activities {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #today {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  /* Hours flow down two columns (morning side | afternoon side), groups never split. */
+  .hours {
+    display: block;
+    columns: 2;
+    column-gap: var(--gap);
+  }
+
+  .hours-table {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+  }
+
+  .hours-table caption {
+    padding-bottom: 0.125rem;
+  }
+
+  .hours-table thead th {
+    white-space: nowrap;
+  }
+
+  .hours-table th,
+  .hours-table td {
+    padding-block: 0.25rem;
+  }
+
+  .hours-table .tag {
+    line-height: 1.35;
+  }
+}
+
+/* One-row header once there's room for the search box between brand and nav. */
+@media (min-width: 1600px) {
+  .site-header .wrap {
+    display: grid;
+    grid-template-columns: auto minmax(28rem, 1fr) auto;
+    align-items: center;
+    column-gap: 2rem;
+  }
+
+  .bar {
+    display: contents;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-nav,
+  .site-nav.is-open {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .controls {
+    grid-column: 2;
+    grid-row: 1;
+    padding-block: 0.75rem;
+  }
+
+  .messages {
+    grid-column: 1 / -1;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .search label {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .search-field {
+    flex: 1 1 auto;
+  }
+}
