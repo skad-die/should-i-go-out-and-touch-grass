@@ -215,14 +215,16 @@ main:focus {
 }
 
 .btn--primary,
-.btn[aria-pressed="true"] {
+.btn[aria-pressed="true"],
+.btn[aria-selected="true"] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
 }
 
 .btn--primary:hover,
-.btn[aria-pressed="true"]:hover {
+.btn[aria-pressed="true"]:hover,
+.btn[aria-selected="true"]:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
 }
@@ -589,6 +591,18 @@ main:focus {
   display: grid;
   gap: var(--gap);
   align-items: start;
+}
+
+/* Tab mode (below the wide layout): one part of the day at a time. */
+.hours-tabbed {
+  max-width: 48rem;
+}
+
+.hours-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .hours-table {
