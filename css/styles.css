@@ -70,6 +70,11 @@ body {
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.5;
   overflow-wrap: break-word;
+  /* Short pages: the footer sits at the bottom of the window. Long pages: it scrolls with them. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 img,
@@ -447,6 +452,7 @@ main:focus {
 
 /* ---------- Footer ---------- */
 .site-footer {
+  margin-top: auto;
   border-top: var(--border) solid var(--line);
   padding-block: 1rem;
   background: var(--chrome);
@@ -669,7 +675,10 @@ main:focus {
 }
 
 /* ---------- About the ratings (show/hide panel at the top) ---------- */
-.about:has(.about-body[hidden]) {
+/* Only the bar takes space in the page; the details open as a card over what's below. */
+.about {
+  position: relative;
+  z-index: 10;
   padding-block: 0.5rem;
 }
 
@@ -723,19 +732,29 @@ main:focus {
   align-items: center;
   min-height: var(--control);
   padding: 0.25rem 1rem;
-  background: var(--field);
-  border: var(--border) solid var(--line-soft);
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border) solid var(--accent);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .about-toggle:hover .about-state {
-  background: var(--line-soft);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .about-body {
-  margin-top: 0.75rem;
+  position: absolute;
+  top: calc(100% + var(--border));
+  left: calc(var(--border) * -1);
+  right: calc(var(--border) * -1);
+  max-height: min(70vh, 40rem);
+  overflow-y: auto;
+  padding: var(--pad);
+  background: var(--chrome);
+  border: var(--border) solid var(--line);
 }
 
 .about-body > :last-child {
@@ -874,11 +893,10 @@ main:focus {
   }
 
 
-  /* Sized to its content: one tab of hours is shorter than Now plus the ratings. */
+  /* Stretches to the bottom of the left column so the two columns end level. */
   #today {
     grid-column: 2;
     grid-row: 2;
-    align-self: start;
   }
 }
 

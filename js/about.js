@@ -1,48 +1,37 @@
-// "About the ratings" at the top of the page: a show/hide panel.
-// Collapsed by default so the weather stays on screen; the user's choice is remembered.
-
-const STORAGE_KEY = 'tg.aboutOpen';
-
-function loadOpen() {
-  try {
-    return localStorage.getItem(STORAGE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function saveOpen(open) {
-  try {
-    localStorage.setItem(STORAGE_KEY, open ? '1' : '0');
-  } catch {
-    // Storage blocked: it still works, it just won't remember.
-  }
-}
+// "About the ratings": a bar at the top of the page whose details open as a card
+// over the content below, so opening it never moves the rest of the page.
+// Closes with the Hide button, Esc, or a click anywhere outside it.
 
 export function initAbout() {
+  const about = document.getElementById('about');
   const toggle = document.getElementById('about-toggle');
   const body = document.getElementById('about-body');
-  if (!toggle || !body) return;
+  if (!about || !toggle || !body) return;
   const label = toggle.querySelector('.about-state');
 
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   const setOpen = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
     body.hidden = !open;
     label.textContent = open ? 'Hide' : 'Show';
   };
 
-  setOpen(loadOpen() || location.hash === '#about');
+  setOpen(location.hash === '#about');
 
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    setOpen(open);
-    saveOpen(open);
-  });
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
 
-  // Following a link to #about (the nav, or back/forward) opens it without changing the saved choice.
   document.addEventListener('click', (event) => {
     if (event.target.closest('a[href="#about"]')) setOpen(true);
+    else if (isOpen() && !about.contains(event.target)) setOpen(false);
   });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    const focusInside = body.contains(document.activeElement);
+    setOpen(false);
+    if (focusInside) toggle.focus();
+  });
+
   window.addEventListener('hashchange', () => {
     if (location.hash === '#about') setOpen(true);
   });
