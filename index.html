@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=air,device_thermostat,nest_sunblock,rainy">
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/freism.js"></script>
 </head>
 <body class="is-empty">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +33,7 @@
             <li><a href="#running">Running</a></li>
             <li><a href="#hiking">Hiking</a></li>
             <li><a href="#about">About</a></li>
+            <li><button type="button" class="btn" id="freism-open" aria-haspopup="dialog">FREISM 4B</button></li>
           </ul>
         </nav>
       </div>
@@ -128,5 +130,23 @@
       <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
     </div>
   </footer>
+  <dialog id="freism" class="freism" aria-labelledby="freism-title">
+    <div class="freism__inner">
+      <p class="freism__eyebrow">Now deployed on AWS EC2</p>
+      <h2 id="freism-title" class="freism__title">
+        <span class="freism__code">82235 - FREE ELECTIVE 4</span>
+        <span class="freism__section">FREISM - 4B</span>
+      </h2>
+      <h3 class="freism__heading">GROUP MEMBERS</h3>
+      <ul class="freism__members">
+        <li class="freism__member">
+          <img src="images/member-1.svg" alt="Photo of [Member Full Name]" width="240" height="240">
+          <p class="freism__name">[Member Full Name]</p>
+          <p class="freism__role">Chief Grass Inspector</p>
+        </li>
+      </ul>
+      <button type="button" id="freism-close" class="btn btn--primary freism__go">Go touch grass</button>
+    </div>
+  </dialog>
 </body>
 </html>

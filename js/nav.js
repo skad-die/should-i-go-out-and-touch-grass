@@ -12,7 +12,7 @@ export function initNav() {
   toggle.addEventListener('click', () => setOpen(!isOpen()));
 
   nav.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setOpen(false);
+    if (event.target.closest('a, button')) setOpen(false);
   });
 
   document.addEventListener('keydown', (event) => {

@@ -842,6 +842,125 @@ main:focus {
   color: var(--poor-fg);
 }
 
+/* ---------- FREISM splash ---------- */
+.site-nav .btn {
+  margin-block: 0.5rem;
+}
+
+/* Padding lives on the inner box so only backdrop clicks land on the <dialog> itself. */
+.freism {
+  width: min(100% - 2rem, 56rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow-y: auto;
+  background: var(--chrome);
+  color: var(--fg);
+  border: var(--border) solid var(--line);
+}
+
+.freism::backdrop {
+  background: rgb(17 17 27 / 0.88);
+}
+
+body:has(.freism[open]) {
+  overflow: hidden;
+}
+
+.freism__inner {
+  container-type: inline-size;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: var(--pad);
+}
+
+.freism__inner > * {
+  margin: 0;
+  max-width: 100%;
+}
+
+.freism__eyebrow {
+  padding: 0.125rem 0.5rem;
+  background: var(--caution-bg);
+  color: var(--caution-fg);
+  font-size: 0.875em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.freism__title {
+  display: grid;
+  gap: 0.25rem;
+  line-height: 1;
+}
+
+.freism__code {
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* Sized to the card so it never overflows at 320px. */
+.freism__section {
+  font-size: min(clamp(3rem, 2rem + 6vw, 7rem), 16cqi);
+  font-weight: 900;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.freism__heading {
+  width: 100%;
+  padding-top: 0.75rem;
+  border-top: var(--border) solid var(--line-soft);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.freism__members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+  gap: var(--gap);
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.freism__member {
+  min-width: 0;
+}
+
+.freism__member img {
+  width: 100%;
+  max-width: 12rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+  border: var(--border) solid var(--line-soft);
+}
+
+.freism__name {
+  margin: 0;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.freism__role {
+  margin: 0;
+  font-size: 0.875em;
+  color: var(--muted);
+}
+
+.freism__go {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  font-size: 1.125em;
+}
+
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
   .nav-toggle {
@@ -862,6 +981,14 @@ main:focus {
 
   .site-nav a {
     border-top: 0;
+  }
+
+  .site-nav ul {
+    align-items: center;
+  }
+
+  .site-nav .btn {
+    margin-block: 0;
   }
 
   .activities {
