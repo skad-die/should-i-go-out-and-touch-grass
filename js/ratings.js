@@ -12,6 +12,8 @@
 
 // ---------- Thresholds (starting values; tune here) ----------
 
+export const LEVEL_WORD = { good: 'Good', fair: 'Fair', poor: 'Poor' };
+
 export const STORM_CODES = [95, 96, 99];
 
 export const RUNNING = {
