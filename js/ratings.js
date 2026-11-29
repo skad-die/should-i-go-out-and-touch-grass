@@ -1,37 +1,27 @@
-// PURE: weather hour -> { level, reasons[] }. No DOM, no fetch.
-//
-// An hour is an object with Open-Meteo field names, all metric:
-//   apparent_temperature (°C), precipitation (mm/h), precipitation_probability (%),
-//   weather_code (WMO), wind_gusts_10m (km/h), uv_index, is_day (0/1).
-//
-// Each factor rates good / fair / poor and the overall level is the worst one.
-// Reasons are the factors that pulled the level down, worst first, at most 3:
-//   { factor: 'storm' | 'feels' | 'rain' | 'chance' | 'gust' | 'uv', level, value }
-// `value` is the raw metric number; ui.js formats it in the chosen units.
-// For 'storm' the value is how many hours ahead it is (0 = now).
+// Pure: no DOM, no fetch. Hours use Open-Meteo field names, metric units.
+// Reason: { factor, level, value }; value is raw metric (hours ahead for 'storm').
 
-// ---------- Thresholds (starting values; tune here) ----------
+// ---------- Thresholds ----------
 
 export const LEVEL_WORD = { good: 'Good', fair: 'Fair', poor: 'Poor' };
 
 export const STORM_CODES = [95, 96, 99];
 
 export const RUNNING = {
-  feelsGoodMin: 5, // below this is fair (cold)
-  feelsGoodMax: 28, // above this is fair (warm)
-  feelsPoorFrom: 35, // at or above is poor (heat)
-  feelsPoorBelow: -5, // below is poor (cold)
-  rainFairFrom: 0.5, // mm/h, at or above is fair
-  rainPoorAbove: 4, // mm/h, above is poor
+  feelsGoodMin: 5, // °C
+  feelsGoodMax: 28,
+  feelsPoorFrom: 35,
+  feelsPoorBelow: -5,
+  rainFairFrom: 0.5, // mm/h
+  rainPoorAbove: 4,
   chanceFairFrom: 40, // %
-  chancePoorFrom: 70, // %, and only poor when rain is also at least chancePoorMinRain
+  chancePoorFrom: 70, // only with rain >= chancePoorMinRain
   chancePoorMinRain: 0.5, // mm/h
   gustFairFrom: 35, // km/h
-  gustPoorFrom: 55, // km/h
+  gustPoorFrom: 55,
   uvFairFrom: 8, // daytime only
 };
 
-// Stricter on storms, wind and sun: out longer and farther from shelter.
 export const HIKING = {
   feelsGoodMin: 5,
   feelsGoodMax: 29,
@@ -45,7 +35,7 @@ export const HIKING = {
   gustPoorFrom: 50,
   uvFairFrom: 6,
   uvPoorFrom: 11,
-  stormPoorWithinHours: 3, // storm now or within this many hours is poor; later today is fair
+  stormPoorWithinHours: 3, // later storms are fair
 };
 
 // ---------- Helpers ----------

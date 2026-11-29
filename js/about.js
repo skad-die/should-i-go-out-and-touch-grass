@@ -1,6 +1,3 @@
-// "About the ratings": a bar at the top of the page whose details open as a card
-// over the content below, so opening it never moves the rest of the page.
-// Closes with the Hide button, Esc, or a click anywhere outside it.
 import { enter, exit } from './motion.js';
 
 export function initAbout() {
@@ -10,10 +7,9 @@ export function initAbout() {
   if (!about || !toggle || !body) return;
   const label = toggle.querySelector('.about-state');
 
-  let running = null; // the open/close animation in progress, if any
+  let running = null;
 
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
-  // The card unfolds down from the bar and folds back up into it.
   const setOpen = (open, animate = true) => {
     running?.cancel();
     running = null;
@@ -32,7 +28,7 @@ export function initAbout() {
     running = closing;
     closing.onfinish = () => {
       body.hidden = true;
-      closing.cancel(); // drop the faded-out end state so the next open starts clean
+      closing.cancel(); // clear the faded-out fill
       running = null;
     };
   };

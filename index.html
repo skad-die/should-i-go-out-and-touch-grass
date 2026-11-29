@@ -9,13 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap">
-  <!-- Material Symbols: only the icons used in Now (names must be in alphabetical order). -->
+  <!-- icon_names must be alphabetical -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=air,device_thermostat,nest_sunblock,rainy">
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body class="is-empty">
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="safety-banner" role="note">
+    <p class="wrap">A good rating isn't a safety guarantee. Check official weather warnings and local trail conditions before you go.</p>
+  </div>
 
   <header class="site-header">
     <div class="wrap">
@@ -85,7 +89,6 @@
       </div>
     </section>
 
-    <!-- Below the wide layout this wrapper is display: contents; on wide screens it is the left column. -->
     <div class="col-main">
       <section id="now" class="panel" aria-labelledby="now-place" hidden>
         <h2 id="now-place" class="place"></h2>
@@ -109,7 +112,6 @@
         <section id="hiking" class="panel activity" aria-labelledby="hiking-h">
           <h2 id="hiking-h">Hiking</h2>
           <div id="hiking-body" class="activity-body" aria-live="polite"></div>
-          <p class="safety">A good rating isn't a safety guarantee. Check official weather warnings and local trail conditions before you go.</p>
         </section>
       </div>
     </div>

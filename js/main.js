@@ -1,4 +1,3 @@
-// Startup: reads storage, wires events, calls the rest.
 import { initNav } from './nav.js';
 import { initAbout } from './about.js';
 import { initSearch } from './search.js';
@@ -11,10 +10,10 @@ import * as ui from './ui.js';
 
 const state = {
   place: null,
-  forecast: null, // only ever data for state.place
+  forecast: null,
   units: loadUnits(),
   loading: false,
-  stale: false, // last request failed; forecast (if any) is out of date
+  stale: false, // last request failed
 };
 
 let requestId = 0;
@@ -30,13 +29,13 @@ async function loadWeather() {
   render();
   try {
     const forecast = await fetchForecast(lat, lon);
-    if (id !== requestId) return; // a newer request (or place) took over
+    if (id !== requestId) return; // superseded
     state.forecast = forecast;
     state.stale = false;
   } catch (err) {
     if (id !== requestId) return;
     console.error(err);
-    state.stale = true; // keep whatever is on screen, marked out of date
+    state.stale = true;
   }
   state.loading = false;
   render();
@@ -63,7 +62,7 @@ function initLocate(search) {
 
   let busy = false;
 
-  // aria-disabled (not disabled) so a keyboard user's focus stays on the button.
+  // aria-disabled, not disabled, so keyboard focus stays on the button.
   async function locate() {
     if (busy) return;
     busy = true;
@@ -93,7 +92,7 @@ function initLocate(search) {
 initNav();
 initAbout();
 
-// Icon names show as plain text until the icon font arrives; reveal the icons only once it has.
+// Hide icon ligature text until the icon font loads.
 document.fonts?.load('1.5rem "Material Symbols Outlined"', 'rainy')
   .then((faces) => {
     if (faces.length) document.documentElement.classList.add('icons-ready');
@@ -106,7 +105,6 @@ document.addEventListener('click', (event) => {
   if (event.target.closest('[data-action="refresh"]') && state.place && !state.loading) loadWeather();
 });
 
-// Switching units re-renders from the data already loaded; no new fetch.
 document.querySelectorAll('[data-units]').forEach((button) => {
   button.addEventListener('click', () => {
     state.units = button.dataset.units;

@@ -1,4 +1,3 @@
-// All DOM rendering and state screens.
 import { formatTemp, formatSpeed, formatRain, formatPercent, formatUv } from './units.js';
 import { rateRunning, rateHiking, LEVEL_WORD } from './ratings.js';
 import { renderHours } from './hours.js';
@@ -17,7 +16,6 @@ export function placeDetail(place) {
   return `${place.lat.toFixed(2)}°, ${place.lon.toFixed(2)}°`;
 }
 
-// Clock time at the place itself, not on the device.
 function placeClock(forecast) {
   const d = new Date(forecast.fetchedAt + forecast.utcOffset * 1000);
   const pad = (n) => String(n).padStart(2, '0');
@@ -34,7 +32,7 @@ function renderNow({ forecast, units, loading, stale }) {
   const error = $('now-error');
   const focusInError = error.contains(document.activeElement);
   error.hidden = !stale;
-  // aria-disabled keeps keyboard focus on the button; main.js ignores clicks while loading.
+  // aria-disabled keeps keyboard focus; main.js ignores clicks while loading.
   $('refresh').setAttribute('aria-disabled', String(loading));
   $('now').setAttribute('aria-busy', String(loading));
 
@@ -63,7 +61,7 @@ function renderNow({ forecast, units, loading, stale }) {
   else if (stale) stamp += ' (out of date)';
   $('now-updated').textContent = stamp;
   $('refresh').hidden = false;
-  // Retry worked and its banner is gone: don't drop keyboard focus on <body>.
+  // Retry succeeded and its button is gone: don't drop focus to <body>.
   if (focusInError && !stale) $('refresh').focus();
 }
 
@@ -89,7 +87,6 @@ export function formatReason({ factor, value }, units) {
   }
 }
 
-// One-line summary for when every factor is good.
 function goodSummary(hour, units) {
   const rain = hour.precipitation ?? 0;
   const gust = hour.wind_gusts_10m ?? 0;
@@ -116,12 +113,9 @@ function renderActivity(id, result, hour, { units, loading }) {
     <ul class="reasons">${items}</ul>`;
 }
 
-// ---------- Hourly strip ----------
-
 // ---------- Page ----------
 
-// The forecast object last drawn. A different object means new weather arrived (load or refresh);
-// the same object means a re-render (units, loading flag), which must not replay the animations.
+// A new forecast object means new data; the same object is a re-render (no animation).
 let shownForecast = null;
 
 function animateArrival(forecast, previous, units) {

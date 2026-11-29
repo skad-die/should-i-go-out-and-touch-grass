@@ -1,4 +1,3 @@
-// Place search: debounced combobox with a keyboard-selectable results list.
 import { searchPlaces } from './api.js';
 import { esc, placeDetail } from './ui.js';
 
@@ -123,7 +122,7 @@ export function initSearch({ onSelect }) {
     }
   });
 
-  // Keep focus in the input so blur doesn't close the list before the click lands.
+  // Keep focus in the input so blur doesn't close the list before the click.
   list.addEventListener('mousedown', (event) => event.preventDefault());
   list.addEventListener('click', (event) => {
     const option = event.target.closest('[role="option"]');

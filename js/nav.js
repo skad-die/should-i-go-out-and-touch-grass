@@ -1,6 +1,3 @@
-// Hamburger menu for narrow screens. On wider screens CSS hides the toggle
-// and shows the links inline, so this code has nothing to do there.
-
 export function initNav() {
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('site-nav');

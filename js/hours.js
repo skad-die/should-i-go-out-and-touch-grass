@@ -1,11 +1,9 @@
-// Rest-of-today list: hours grouped by part of the day, one tab per group, at every width.
 import { formatTemp } from './units.js';
 import { rateRunning, rateHiking, LEVEL_WORD } from './ratings.js';
 import { enter, stagger } from './motion.js';
 
 const $ = (id) => document.getElementById(id);
 
-// Groups by the place's local hour (0–23), in day order.
 const PARTS = [
   { name: 'Night', from: 0 },
   { name: 'Morning', from: 6 },
@@ -13,7 +11,7 @@ const PARTS = [
   { name: 'Evening', from: 18 },
 ];
 
-let selected = null; // part name of the open tab; kept across refresh and unit changes
+let selected = null; // survives re-renders
 let wired = false;
 
 const localHour = (hour) => Number(hour.time.slice(11, 13));
@@ -25,7 +23,7 @@ function rating(result) {
 }
 
 function row(hour, index, hours, now, units) {
-  const base = index === 0 ? now : hour; // the first row is "now": use live conditions
+  const base = index === 0 ? now : hour; // first row uses live conditions
   const isNow = index === 0;
   const time = isNow ? 'Now' : hour.time.slice(11, 16);
   return `
@@ -37,7 +35,6 @@ function row(hour, index, hours, now, units) {
     </tr>`;
 }
 
-// The tab already names the group on screen, so the caption is for screen readers only.
 function table(group) {
   return `
     <table class="hours-table">
@@ -85,7 +82,6 @@ function select(tab, focus) {
   }
   selected = tab.dataset.part;
   if (focus) tab.focus();
-  // Later part of the day slides in from the right, earlier from the left.
   if (to !== from) showPanel($(tab.getAttribute('aria-controls')), Math.sign(to - from));
 }
 
@@ -109,7 +105,6 @@ function wire() {
   wired = true;
 }
 
-// `arrived`: new weather just loaded, so fade the visible rows in. Not on re-renders (e.g. units).
 export function renderHours(state, { arrived = false } = {}) {
   const { forecast, units, loading } = state;
   if (!wired) wire();

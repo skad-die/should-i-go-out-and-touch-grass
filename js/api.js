@@ -1,9 +1,7 @@
-// Open-Meteo requests and error mapping.
-
 const GEOCODE_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 
-// Always the metric defaults (°C, km/h, mm). units.js converts for display.
+// Metric only; units.js converts for display.
 const CURRENT_FIELDS = [
   'temperature_2m', 'apparent_temperature', 'relative_humidity_2m', 'precipitation',
   'weather_code', 'wind_speed_10m', 'wind_gusts_10m', 'uv_index', 'is_day',
@@ -65,10 +63,8 @@ export async function fetchForecast(lat, lon, signal) {
   return shapeForecast(data);
 }
 
-// Times from Open-Meteo (timezone=auto) are local to the place, e.g.
-// "2026-11-24T14:15". `hours` runs from the place's current hour to 23:00.
-// `now` is the current conditions plus that hour's rain chance, which
-// `current` doesn't provide.
+// Times are local to the place (timezone=auto). `current` has no rain chance,
+// so `now` takes it from the current hour.
 function shapeForecast(data) {
   const { current, hourly } = data;
   const all = hourly.time.map((time, i) => {

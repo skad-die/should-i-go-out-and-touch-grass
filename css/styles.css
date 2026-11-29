@@ -20,7 +20,7 @@
   --fair:     #f9e2af;  /* yellow */
   --poor:     #f38ba8;  /* red    */
 
-  /* Roles: components use these, never the raw palette above. */
+  /* Roles */
   --bg: var(--base);
   --panel: var(--base);
   --chrome: var(--mantle);
@@ -41,15 +41,16 @@
   --poor-fg: var(--crust);
   --alert-bg: var(--surface0);
   --alert-line: var(--fair);
+  --caution-bg: var(--fair);
+  --caution-fg: var(--crust);
   --gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
   --pad: clamp(0.875rem, 0.5rem + 1.25vw, 1.5rem);
-  /* Every input and button shares this height and border. */
   --control: 2.75rem;
   --border: 3px;
   --rule: 2px;
 }
 
-/* ---------- Reset: square, no overflow ---------- */
+/* ---------- Reset ---------- */
 *,
 *::before,
 *::after {
@@ -70,7 +71,7 @@ body {
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.5;
   overflow-wrap: break-word;
-  /* Short pages: the footer sits at the bottom of the window. Long pages: it scrolls with them. */
+  /* Footer stays at the bottom on short pages */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -243,6 +244,20 @@ main:focus {
 .btn[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+/* ---------- Safety banner ---------- */
+.safety-banner {
+  background: var(--caution-bg);
+  color: var(--caution-fg);
+  border-bottom: var(--border) solid var(--caution-fg);
+}
+
+.safety-banner p {
+  margin-block: 0;
+  padding-block: 0.5rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 /* ---------- Header ---------- */
@@ -442,8 +457,7 @@ main:focus {
   margin-bottom: 0.75rem;
 }
 
-/* Empty state: make the way in big and obvious. */
-/* Raises every control together so they stay the same height. */
+/* Empty state: larger controls */
 .is-empty .controls {
   --control: 3.25rem;
   padding-block: 0.75rem 1rem;
@@ -512,7 +526,7 @@ main:focus {
   font-weight: 700;
 }
 
-/* Columns follow the Now panel's own width, not the screen: 1, then 2x2, then 4 across. */
+/* 1, 2 or 4 columns by panel width */
 #now {
   container-type: inline-size;
 }
@@ -542,7 +556,6 @@ main:focus {
   border-top: var(--border) solid var(--line-soft);
 }
 
-/* Every label is as tall as an icon, so values line up across the row. */
 .conds dt {
   display: flex;
   align-items: center;
@@ -552,8 +565,7 @@ main:focus {
   color: var(--muted);
 }
 
-/* Fixed square: until the icon font loads (or if it's blocked), the icon's name
-   ("nest_sunblock") is clipped instead of pushing the label out of the panel. */
+/* Clip the ligature text if the icon font hasn't loaded */
 .cond-icon {
   flex: none;
   display: inline-block;
@@ -604,7 +616,7 @@ main:focus {
   max-width: 100%;
   padding: 0.05em 0.15em;
   font-size: clamp(2.25rem, 1.75rem + 4vw, 4.5rem);
-  /* Never wider than the panel, e.g. two panels side by side at 640px. */
+  /* Fit two panels side by side at 640px */
   font-size: min(clamp(2.25rem, 1.75rem + 4vw, 4.5rem), 24cqi);
   font-weight: 900;
   line-height: 1;
@@ -626,18 +638,10 @@ main:focus {
   margin-top: 0.25rem;
 }
 
-.safety {
-  margin-top: 1rem;
-  padding: 0.75rem 1rem;
-  border-left: calc(var(--border) * 2) solid var(--line);
-  background: var(--field);
-}
-
 .hint {
   color: var(--muted);
 }
 
-/* One part of the day at a time, the same at every width. Never scrolls sideways. */
 .hours {
   max-width: 48rem;
 }
@@ -670,7 +674,6 @@ main:focus {
   border-bottom: var(--border) solid var(--line-soft);
 }
 
-/* Time and feels-like take what they need; the rating columns share the rest. */
 .hours-table tbody th,
 .hours-feels {
   width: 1%;
@@ -699,14 +702,12 @@ main:focus {
   font-weight: 800;
 }
 
-/* Ratings fill their cell so each column reads as a strip of colour plus word. */
 .hours-table .tag {
   display: block;
   min-width: 0;
   padding-inline: 0.25rem;
 }
 
-/* "Now": grass bar on the left, same row height as the others. */
 .hours-table .is-now th {
   border-left: calc(var(--border) * 2) solid var(--line);
   padding-left: calc(0.375rem - var(--border));
@@ -714,8 +715,7 @@ main:focus {
   font-weight: 900;
 }
 
-/* ---------- About the ratings (show/hide panel at the top) ---------- */
-/* Only the bar takes space in the page; the details open as a card over what's below. */
+/* ---------- About ---------- */
 .about {
   position: relative;
   z-index: 10;
@@ -752,7 +752,6 @@ main:focus {
   text-underline-offset: 0.15em;
 }
 
-/* The key stays visible while collapsed; once open, the full list below replaces it. */
 .about-key {
   display: flex;
   gap: 0.375rem;
@@ -891,14 +890,12 @@ main:focus {
   }
 }
 
-/* ---------- Wide: everything that matters fits one screen (e.g. 1920x1080) ---------- */
+/* ---------- Wide ---------- */
 @media (min-width: 1440px) {
   .wrap {
     max-width: 112rem;
   }
 
-  /* Page: Now and the ratings on the left, the hours beside them. */
-  /* Left column (Now + ratings) and right column (About + hours) size independently. */
   main {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     grid-template-rows: auto 1fr;
@@ -916,7 +913,6 @@ main:focus {
     grid-column: 1 / -1;
   }
 
-  /* About sits on top of the right column, where the hours leave spare height. */
   #about {
     grid-column: 2;
     grid-row: 1;
@@ -933,14 +929,13 @@ main:focus {
   }
 
 
-  /* Stretches to the bottom of the left column so the two columns end level. */
   #today {
     grid-column: 2;
     grid-row: 2;
   }
 }
 
-/* One-row header once there's room for the search box between brand and nav. */
+/* One-row header */
 @media (min-width: 1600px) {
   .site-header .wrap {
     display: grid;

@@ -1,11 +1,7 @@
-// Locale detection, unit storage, and metric -> imperial conversion for
-// display. Data and rating thresholds always stay metric.
-
 const STORAGE_KEY = 'tg.units';
 const IMPERIAL_REGIONS = new Set(['US', 'LR', 'MM']);
 const UNIT_SYSTEMS = new Set(['metric', 'imperial']);
 
-// Imperial only when navigator.language names one of those regions (en-US, my-MM…).
 export function detectUnits(language = navigator.language) {
   let region;
   try {
@@ -16,13 +12,12 @@ export function detectUnits(language = navigator.language) {
   return IMPERIAL_REGIONS.has(String(region).toUpperCase()) ? 'imperial' : 'metric';
 }
 
-// A saved choice beats the locale.
 export function loadUnits() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (UNIT_SYSTEMS.has(saved)) return saved;
   } catch {
-    // Storage blocked: fall back to the locale.
+    // storage blocked
   }
   return detectUnits();
 }
@@ -31,7 +26,7 @@ export function saveUnits(units) {
   try {
     localStorage.setItem(STORAGE_KEY, units);
   } catch {
-    // Storage blocked: the choice lasts until reload.
+    // storage blocked
   }
 }
 
