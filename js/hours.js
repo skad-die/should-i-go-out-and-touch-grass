@@ -1,12 +1,8 @@
-// Rest-of-today list: hours grouped by part of the day, one small table per group.
-// Narrower than the wide layout, the groups become tabs so phones don't scroll through all 24 hours.
+// Rest-of-today list: hours grouped by part of the day, one tab per group, at every width.
 import { formatTemp } from './units.js';
 import { rateRunning, rateHiking, LEVEL_WORD } from './ratings.js';
 
 const $ = (id) => document.getElementById(id);
-
-// Matches the wide breakpoint in styles.css, where every group fits on screen.
-const wide = window.matchMedia('(min-width: 1440px)');
 
 // Groups by the place's local hour (0–23), in day order.
 const PARTS = [
@@ -16,7 +12,6 @@ const PARTS = [
   { name: 'Evening', from: 18 },
 ];
 
-let lastState = null;
 let selected = null; // part name of the open tab; kept across refresh and unit changes
 let wired = false;
 
@@ -41,11 +36,11 @@ function row(hour, index, hours, now, units) {
     </tr>`;
 }
 
-// In tab mode the tab already names the group, so the caption is for screen readers only.
-function table(group, tabbed) {
+// The tab already names the group on screen, so the caption is for screen readers only.
+function table(group) {
   return `
     <table class="hours-table">
-      <caption${tabbed ? ' class="sr-only"' : ''}>${group.part.name}</caption>
+      <caption class="sr-only">${group.part.name}</caption>
       <thead>
         <tr><th scope="col">Time</th><th scope="col">Feels like</th><th scope="col">Run</th><th scope="col">Hike</th></tr>
       </thead>
@@ -64,9 +59,9 @@ function tabs(groups) {
   const panels = groups.map((g) => `
     <div class="hours-panel" role="tabpanel" id="hours-panel-${slug(g.part)}"
       aria-labelledby="hours-tab-${slug(g.part)}" tabindex="0"${g.part.name === open ? '' : ' hidden'}>
-      ${table(g, true)}
+      ${table(g)}
     </div>`);
-  return `<div class="hours-tabbed">
+  return `<div class="hours">
     <div class="hours-tabs" role="tablist" aria-label="Part of the day">${tabButtons.join('')}</div>
     ${panels.join('')}
   </div>`;
@@ -100,14 +95,12 @@ function wire() {
     event.preventDefault();
     select(all[target], true);
   });
-  wide.addEventListener('change', () => lastState && renderHours(lastState));
   wired = true;
 }
 
 export function renderHours(state) {
   const { forecast, units, loading } = state;
   if (!wired) wire();
-  lastState = state;
   const body = $('today-body');
   $('today').setAttribute('aria-busy', String(loading));
   if (!forecast) {
@@ -121,7 +114,5 @@ export function renderHours(state) {
     if (groups.at(-1)?.part !== part) groups.push({ part, rows: [] });
     groups.at(-1).rows.push(row(hour, i, hours, now, units));
   });
-  body.innerHTML = wide.matches || groups.length < 2
-    ? `<div class="hours">${groups.map((g) => table(g, false)).join('')}</div>`
-    : tabs(groups);
+  body.innerHTML = tabs(groups);
 }
