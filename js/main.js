@@ -92,6 +92,13 @@ function initLocate(search) {
 
 initNav();
 initAbout();
+
+// Icon names show as plain text until the icon font arrives; reveal the icons only once it has.
+document.fonts?.load('1.5rem "Material Symbols Outlined"', 'rainy')
+  .then((faces) => {
+    if (faces.length) document.documentElement.classList.add('icons-ready');
+  })
+  .catch(() => {});
 const search = initSearch({ onSelect: setPlace });
 initLocate(search);
 

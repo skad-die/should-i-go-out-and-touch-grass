@@ -512,11 +512,28 @@ main:focus {
   font-weight: 700;
 }
 
+/* Columns follow the Now panel's own width, not the screen: 1, then 2x2, then 4 across. */
+#now {
+  container-type: inline-size;
+}
+
 .conds {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
-  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
   margin-bottom: 1rem;
+}
+
+@container (min-width: 26rem) {
+  .conds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 52rem) {
+  .conds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .conds div {
@@ -535,11 +552,22 @@ main:focus {
   color: var(--muted);
 }
 
+/* Fixed square: until the icon font loads (or if it's blocked), the icon's name
+   ("nest_sunblock") is clipped instead of pushing the label out of the panel. */
 .cond-icon {
+  flex: none;
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: hidden;
   font-size: 1.5rem;
   line-height: 1;
-  color: var(--accent);
+  color: transparent;
   user-select: none;
+}
+
+.icons-ready .cond-icon {
+  color: var(--accent);
 }
 
 .conds dd {
