@@ -62,49 +62,60 @@
       <p>Find a place to see whether it's worth heading out right now, and when today looks better if it isn't.</p>
     </section>
 
-    <section id="now" class="panel" aria-labelledby="now-place" hidden>
-      <h2 id="now-place" class="place"></h2>
-      <p id="now-detail" class="place-detail"></p>
-      <div id="now-error" class="alert" role="alert" hidden>
-        <p>Couldn't load the weather.</p>
-        <button type="button" class="btn" data-action="refresh">Retry</button>
-      </div>
-      <div id="now-body"></div>
-      <div class="updated">
-        <p id="now-updated" role="status"></p>
-        <button type="button" class="btn" id="refresh" data-action="refresh">Refresh</button>
+    <section id="about" class="panel about" aria-labelledby="about-h">
+      <h2 id="about-h" class="about-head">
+        <button type="button" class="about-toggle" id="about-toggle" aria-expanded="false" aria-controls="about-body">
+          <span class="about-title">About the ratings</span>
+          <span class="about-key" aria-hidden="true"><span class="tag level-good">Good</span><span class="tag level-fair">Fair</span><span class="tag level-poor">Poor</span></span>
+          <span class="about-state" aria-hidden="true">Show</span>
+        </button>
+      </h2>
+      <div id="about-body" class="about-body" hidden>
+        <dl class="levels">
+          <div><dt><span class="tag level-good">Good</span></dt><dd>Nothing in the forecast should get in your way.</dd></div>
+          <div><dt><span class="tag level-fair">Fair</span></dt><dd>Doable, but something is off: heat, cold, rain, wind or strong sun.</dd></div>
+          <div><dt><span class="tag level-poor">Poor</span></dt><dd>Better to wait for a later hour, or stay in.</dd></div>
+        </dl>
+        <p>Each rating checks the feels-like temperature, thunderstorms, how much rain is falling, the chance of rain, wind gusts and the UV index. Each of those gets Good, Fair or Poor, and the overall rating is the worst of them. The reasons listed are the factors that pulled it down.</p>
+        <p>Hiking is stricter on storms, wind and sun, because you're out longer and farther from shelter. A thunderstorm now or in the next three hours makes hiking Poor; one later in the day makes it Fair.</p>
+        <p>All times are local to the place you picked, not to your device.</p>
+        <p>Forecasts come from <a href="https://open-meteo.com/">Open-Meteo.com</a>, free weather data under CC BY 4.0.</p>
       </div>
     </section>
 
-    <div class="activities" id="activities" hidden>
-      <section id="running" class="panel activity" aria-labelledby="running-h">
-        <h2 id="running-h">Running</h2>
-        <div id="running-body" class="activity-body" aria-live="polite"></div>
+    <!-- Below the wide layout this wrapper is display: contents; on wide screens it is the left column. -->
+    <div class="col-main">
+      <section id="now" class="panel" aria-labelledby="now-place" hidden>
+        <h2 id="now-place" class="place"></h2>
+        <p id="now-detail" class="place-detail"></p>
+        <div id="now-error" class="alert" role="alert" hidden>
+          <p>Couldn't load the weather.</p>
+          <button type="button" class="btn" data-action="refresh">Retry</button>
+        </div>
+        <div id="now-body"></div>
+        <div class="updated">
+          <p id="now-updated" role="status"></p>
+          <button type="button" class="btn" id="refresh" data-action="refresh">Refresh</button>
+        </div>
       </section>
-      <section id="hiking" class="panel activity" aria-labelledby="hiking-h">
-        <h2 id="hiking-h">Hiking</h2>
-        <div id="hiking-body" class="activity-body" aria-live="polite"></div>
-        <p class="safety">A good rating isn't a safety guarantee. Check official weather warnings and local trail conditions before you go.</p>
-      </section>
+
+      <div class="activities" id="activities" hidden>
+        <section id="running" class="panel activity" aria-labelledby="running-h">
+          <h2 id="running-h">Running</h2>
+          <div id="running-body" class="activity-body" aria-live="polite"></div>
+        </section>
+        <section id="hiking" class="panel activity" aria-labelledby="hiking-h">
+          <h2 id="hiking-h">Hiking</h2>
+          <div id="hiking-body" class="activity-body" aria-live="polite"></div>
+          <p class="safety">A good rating isn't a safety guarantee. Check official weather warnings and local trail conditions before you go.</p>
+        </section>
+      </div>
     </div>
 
     <section id="today" class="panel" aria-labelledby="today-h" hidden>
       <h2 id="today-h">Rest of today</h2>
       <p class="hint">Hour by hour, in local time at this place.</p>
       <div id="today-body"></div>
-    </section>
-
-    <section id="about" class="panel" aria-labelledby="about-h">
-      <h2 id="about-h">About the ratings</h2>
-      <dl class="levels">
-        <div><dt><span class="tag level-good">Good</span></dt><dd>Nothing in the forecast should get in your way.</dd></div>
-        <div><dt><span class="tag level-fair">Fair</span></dt><dd>Doable, but something is off: heat, cold, rain, wind or strong sun.</dd></div>
-        <div><dt><span class="tag level-poor">Poor</span></dt><dd>Better to wait for a later hour, or stay in.</dd></div>
-      </dl>
-      <p>Each rating checks the feels-like temperature, thunderstorms, how much rain is falling, the chance of rain, wind gusts and the UV index. Each of those gets Good, Fair or Poor, and the overall rating is the worst of them. The reasons listed are the factors that pulled it down.</p>
-      <p>Hiking is stricter on storms, wind and sun, because you're out longer and farther from shelter. A thunderstorm now or in the next three hours makes hiking Poor; one later in the day makes it Fair.</p>
-      <p>All times are local to the place you picked, not to your device.</p>
-      <p>Forecasts come from <a href="https://open-meteo.com/">Open-Meteo.com</a>, free weather data under CC BY 4.0.</p>
     </section>
   </main>
 

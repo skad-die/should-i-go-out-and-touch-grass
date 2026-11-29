@@ -1,5 +1,6 @@
 // Startup: reads storage, wires events, calls the rest.
 import { initNav } from './nav.js';
+import { initAbout } from './about.js';
 import { initSearch } from './search.js';
 import { fetchForecast } from './api.js';
 import {
@@ -90,6 +91,7 @@ function initLocate(search) {
 }
 
 initNav();
+initAbout();
 const search = initSearch({ onSelect: setPlace });
 initLocate(search);
 
