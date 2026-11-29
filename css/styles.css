@@ -15,6 +15,10 @@
   --grass:    #a6e3a1;  /* brand accent: site name, focus outline, thick borders, links */
   --teal:     #94e2d5;  /* second accent: hover */
 
+  /* Class badge (FREISM button): mauve so it can't be mistaken for a rating color */
+  --mauve:    #cba6f7;
+  --lavender: #b4befe;
+
   /* Ratings (always shown with the word) */
   --good:     #a6e3a1;  /* green  */
   --fair:     #f9e2af;  /* yellow */
@@ -845,6 +849,20 @@ main:focus {
 /* ---------- FREISM splash ---------- */
 .site-nav .btn {
   margin-block: 0.5rem;
+}
+
+.btn--freism {
+  background: var(--mauve);
+  border-color: var(--mauve);
+  color: var(--crust);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.btn--freism:hover {
+  background: var(--lavender);
+  border-color: var(--lavender);
 }
 
 /* Padding lives on the inner box so only backdrop clicks land on the <dialog> itself. */
