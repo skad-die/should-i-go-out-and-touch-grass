@@ -2,6 +2,7 @@
 import { formatTemp, formatSpeed, formatRain, formatPercent, formatUv } from './units.js';
 import { rateRunning, rateHiking, LEVEL_WORD } from './ratings.js';
 import { renderHours } from './hours.js';
+import { enter, countTo } from './motion.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -119,8 +120,23 @@ function renderActivity(id, result, hour, { units, loading }) {
 
 // ---------- Page ----------
 
+// The forecast object last drawn. A different object means new weather arrived (load or refresh);
+// the same object means a re-render (units, loading flag), which must not replay the animations.
+let shownForecast = null;
+
+function animateArrival(forecast, previous, units) {
+  const num = document.querySelector('#now .feels-num');
+  const from = previous?.now.apparent_temperature;
+  if (from == null) enter(num, { y: 6 });
+  else countTo(num, from, forecast.now.apparent_temperature, (c) => formatTemp(c, units));
+  document.querySelectorAll('.rating-word').forEach((word) => enter(word, { scale: 0.92, duration: 220 }));
+}
+
 export function render(state) {
   const { place, forecast } = state;
+  const previous = shownForecast;
+  const arrived = Boolean(forecast) && forecast !== previous;
+  shownForecast = forecast;
   document.querySelectorAll('[data-units]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.units === state.units));
   });
@@ -138,5 +154,6 @@ export function render(state) {
   const now = forecast?.now;
   renderActivity('running', now && rateRunning(now), now, state);
   renderActivity('hiking', now && rateHiking(now, forecast.hours.slice(1)), now, state);
-  renderHours(state);
+  renderHours(state, { arrived });
+  if (arrived) animateArrival(forecast, previous, state.units);
 }

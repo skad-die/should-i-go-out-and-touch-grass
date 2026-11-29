@@ -1,6 +1,7 @@
 // Rest-of-today list: hours grouped by part of the day, one tab per group, at every width.
 import { formatTemp } from './units.js';
 import { rateRunning, rateHiking, LEVEL_WORD } from './ratings.js';
+import { enter, stagger } from './motion.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -67,8 +68,16 @@ function tabs(groups) {
   </div>`;
 }
 
+function showPanel(panel, direction = 0) {
+  enter(panel, { x: 8 * direction, duration: 200 });
+  stagger(panel.querySelectorAll('tbody tr'));
+}
+
 function select(tab, focus) {
-  for (const t of $('today-body').querySelectorAll('[role="tab"]')) {
+  const all = [...$('today-body').querySelectorAll('[role="tab"]')];
+  const from = all.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+  const to = all.indexOf(tab);
+  for (const t of all) {
     const on = t === tab;
     t.setAttribute('aria-selected', String(on));
     t.tabIndex = on ? 0 : -1;
@@ -76,6 +85,8 @@ function select(tab, focus) {
   }
   selected = tab.dataset.part;
   if (focus) tab.focus();
+  // Later part of the day slides in from the right, earlier from the left.
+  if (to !== from) showPanel($(tab.getAttribute('aria-controls')), Math.sign(to - from));
 }
 
 function wire() {
@@ -98,7 +109,8 @@ function wire() {
   wired = true;
 }
 
-export function renderHours(state) {
+// `arrived`: new weather just loaded, so fade the visible rows in. Not on re-renders (e.g. units).
+export function renderHours(state, { arrived = false } = {}) {
   const { forecast, units, loading } = state;
   if (!wired) wire();
   const body = $('today-body');
@@ -115,4 +127,5 @@ export function renderHours(state) {
     groups.at(-1).rows.push(row(hour, i, hours, now, units));
   });
   body.innerHTML = tabs(groups);
+  if (arrived) stagger(body.querySelectorAll('[role="tabpanel"]:not([hidden]) tbody tr'));
 }
