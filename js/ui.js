@@ -52,7 +52,7 @@ function renderNow({ forecast, units, loading, stale }) {
       <span class="feels-label">feels like</span>
     </p>
     <dl class="conds">
-      <div><dt>Temperature</dt><dd>${formatTemp(n.temperature_2m, units)}</dd></div>
+      <div><dt><span class="material-symbols-outlined cond-icon" aria-hidden="true">device_thermostat</span>Temperature</dt><dd>${formatTemp(n.temperature_2m, units)}</dd></div>
       <div><dt><span class="material-symbols-outlined cond-icon" aria-hidden="true">rainy</span>Rain</dt><dd>${formatRain(n.precipitation, units)}, ${formatPercent(n.precipitation_probability)} chance</dd></div>
       <div><dt><span class="material-symbols-outlined cond-icon" aria-hidden="true">air</span>Wind</dt><dd>${formatSpeed(n.wind_speed_10m, units)}, gusts ${formatSpeed(n.wind_gusts_10m, units)}</dd></div>
       <div><dt><span class="material-symbols-outlined cond-icon" aria-hidden="true">nest_sunblock</span>UV index</dt><dd>${formatUv(n.uv_index)}</dd></div>

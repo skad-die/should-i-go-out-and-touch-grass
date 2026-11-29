@@ -542,7 +542,7 @@ main:focus {
   border-top: var(--border) solid var(--line-soft);
 }
 
-/* Every label is as tall as an icon, so values line up even where there's no icon (Temperature). */
+/* Every label is as tall as an icon, so values line up across the row. */
 .conds dt {
   display: flex;
   align-items: center;
