@@ -867,9 +867,9 @@ main:focus {
 
 /* Padding lives on the inner box so only backdrop clicks land on the <dialog> itself. */
 .freism {
-  width: min(100% - 2rem, 56rem);
+  width: min(100% - 1rem, 56rem);
   max-width: none;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - 1rem);
   padding: 0;
   overflow-y: auto;
   background: var(--chrome);
@@ -889,7 +889,7 @@ body:has(.freism[open]) {
   container-type: inline-size;
   display: grid;
   justify-items: start;
-  gap: 1rem;
+  gap: clamp(0.625rem, 0.4rem + 1vw, 1rem);
   padding: var(--pad);
 }
 
@@ -898,14 +898,48 @@ body:has(.freism[open]) {
   max-width: 100%;
 }
 
+.freism__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* Shrinks and wraps its own text so the Close button never gets pushed down. */
 .freism__eyebrow {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
   padding: 0.125rem 0.5rem;
   background: var(--caution-bg);
   color: var(--caution-fg);
-  font-size: 0.875em;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.freism__x {
+  flex: none;
+  gap: 0.25rem;
+  padding-inline: 0.5rem 0.75rem;
+}
+
+/* Same clipping as .cond-icon: hides the ligature text until the icon font loads. */
+.freism__x-icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  overflow: hidden;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: transparent;
+  user-select: none;
+}
+
+.icons-ready .freism__x-icon {
+  color: inherit;
 }
 
 .freism__title {
@@ -915,7 +949,7 @@ body:has(.freism[open]) {
 }
 
 .freism__code {
-  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-size: clamp(0.875rem, 0.8rem + 0.5vw, 1.25rem);
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.04em;
@@ -950,7 +984,7 @@ body:has(.freism[open]) {
 }
 
 .freism__photo {
-  width: min(100%, 10rem);
+  width: min(100%, clamp(6.5rem, 40cqi, 10rem));
   aspect-ratio: 1;
   object-fit: cover;
   border: var(--border) solid var(--line-soft);
@@ -996,6 +1030,25 @@ body:has(.freism[open]) {
 
   .freism__go {
     justify-self: start;
+  }
+}
+
+/* Phones on their side: little height, so keep the photo small. */
+@media (max-height: 30rem) {
+  .freism__section {
+    font-size: min(3rem, 16cqi);
+  }
+
+  .freism__creator {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .freism__go {
+    min-height: var(--control);
+  }
+
+  .freism__photo {
+    width: 100%;
   }
 }
 
